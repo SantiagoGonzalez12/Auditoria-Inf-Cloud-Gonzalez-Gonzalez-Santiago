@@ -1,2 +1,1 @@
-# Misión 1: Mapeo de Seguridad (Navegación Absoluta/Relativa)
-Extraer una lista con todos los puertos de los servicios que se están ejecutando exclusivamente en el centro de datos de la ubicación "Paris".
+[{"kind":1,"language":"markdown","value":"# Auditoría de Infraestructura Cloud"},{"kind":1,"language":"markdown","value":"## Misión 1: Mapeo de Seguridad (Navegación Absoluta/Relativa)"},{"kind":2,"language":"xpath","value":"//centro_datos[@ubicacion='Paris']//servicio/@puerto"},{"kind":2,"language":"xpath","value":"//servidor[@id='srv-db-01']/software/so/@version"}]

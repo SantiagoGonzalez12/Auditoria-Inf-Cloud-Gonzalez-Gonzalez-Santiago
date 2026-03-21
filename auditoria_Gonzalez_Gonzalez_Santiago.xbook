@@ -1,1 +1,2 @@
-[{"kind":1,"language":"markdown","value":"# Auditoría de TechNova Cloud\nDate: 2026-03-16     Time: 09:50:57"},{"kind":2,"language":"xpath","value":""}]
+# Misión 1: Mapeo de Seguridad (Navegación Absoluta/Relativa)
+Extraer una lista con todos los puertos de los servicios que se están ejecutando exclusivamente en el centro de datos de la ubicación "Paris".

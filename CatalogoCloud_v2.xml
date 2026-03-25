@@ -1,18 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-model href="CatalogoCloud.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
-<!-- 
-     ========================================================
-     Módulo: LMSGI - CFGS DAM/DAW
-     Autor: Willman Acosta Lugo
-     Reto Práctico: Extracción Precisa con XPath
-     Archivo: catalogo.xml (Context Item para XPath Notebook)
-     ========================================================
--->
+<?xml-model href="CatalogoCloud_v2.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
+
 <catalogo_cloud empresa="TechNova Cloud">
-    
-    <!-- Data Center: Región Sur (Madrid) -->
     <centro_datos ubicacion="Madrid" zona="eu-sur-1">
-        
         <servidor id="srv-web-01" rack="A1" estado="activo">
             <hardware>
                 <cpu nucleos="16" arquitectura="x86_64">Intel Xeon Gold</cpu>
@@ -29,6 +19,14 @@
                     <servicio puerto="443">Nginx HTTPS</servicio>
                 </servicios>
             </software>
+            <red>
+                <ip_fija>192.168.10.5</ip_fija>
+            </red>
+            <auditoria>
+                <nota>Revisión periódica superada sin incidencias</nota>
+                <fecha_revision>2026-03-24</fecha_revision>
+                <tecnico>Ana López</tecnico>
+            </auditoria>
         </servidor>
         
         <servidor id="srv-db-01" rack="A2" estado="mantenimiento">
@@ -45,19 +43,22 @@
                     <servicio puerto="5432">PostgreSQL</servicio>
                 </servicios>
             </software>
+            <red>
+                <ip_fija>192.168.10.15</ip_fija>
+            </red>
+            <auditoria>
+                <tecnico>Carlos Ruiz</tecnico>
+                <nota>Mantenimiento de bases de datos. Cambio de RAM pendiente.</nota>
+                <fecha_revision>2026-03-22</fecha_revision>
+            </auditoria>
         </servidor>
-        
     </centro_datos>
     
-    <!-- Data Center: Región Central (París) -->
     <centro_datos ubicacion="Paris" zona="eu-centro-1">
-        
         <servidor id="srv-ia-01" rack="B1" estado="activo">
             <hardware>
                 <cpu nucleos="32" arquitectura="x86_64">AMD EPYC</cpu>
                 <ram unidad="GB">128</ram>
-                <!-- Ojo aquí: Este es el único servidor con GPU, ideal para filtrar por existencia
-                     de nodo -->
                 <gpu modelo="NVIDIA A100" vram_gb="80">Tensor Core</gpu>
                 <discos>
                     <disco tipo="NVMe" capacidad_tb="4" principal="true" />
@@ -69,6 +70,14 @@
                     <servicio puerto="8888">Jupyter Hub</servicio>
                 </servicios>
             </software>
+            <red>
+                <dhcp>no</dhcp>
+            </red>
+            <auditoria>
+                <fecha_revision>2026-01-15</fecha_revision>
+                <nota>Actualización de drivers CUDA</nota>
+                <tecnico>Marta Díaz</tecnico>
+            </auditoria>
         </servidor>
         
         <servidor id="srv-backup-01" rack="B2" estado="apagado">
@@ -76,7 +85,6 @@
                 <cpu nucleos="8" arquitectura="x86_64">Intel Xeon Bronze</cpu>
                 <ram unidad="GB">32</ram>
                 <discos>
-                    <!-- Almacenamiento masivo pero mecánico (HDD) -->
                     <disco tipo="HDD" capacidad_tb="50" principal="true" />
                 </discos>
             </hardware>
@@ -87,8 +95,14 @@
                     <servicio puerto="873">Rsync</servicio>
                 </servicios>
             </software>
+            <red>
+                <dhcp>si</dhcp>
+            </red>
+            <auditoria>
+                <tecnico>Luis Gómez</tecnico>
+                <fecha_revision>2026-02-10</fecha_revision>
+                <nota>Servidor apagado temporalmente para ahorrar costes energéticos</nota>
+            </auditoria>
         </servidor>
-        
     </centro_datos>
-    
 </catalogo_cloud>
